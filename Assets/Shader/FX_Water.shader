@@ -12,8 +12,9 @@ Shader "FX/Water" {
 		[HideInInspector] _ReflectionTex ("Internal Reflection", 2D) = "" {}
 		[HideInInspector] _RefractionTex ("Internal Refraction", 2D) = "" {}
 	}
-	// Restoration: AssetRipper exported this as a dummy (solid white). Standard Assets FX/Water in its "simple" mode, which
-	// is what it draws without the Water.cs reflection/refraction cameras (this game has none).
+	// Restoration: AssetRipper exported this as a dummy. Granny Chapter Two has no Water.cs, so the original Standard Assets
+	// FX/Water ran in its default (refractive) variant with empty grey reflection/refraction textures: the water is the
+	// refraction colour blended with grey by the fresnel term. This reproduces that, with the normal map scrolling on top.
 	SubShader {
 		Tags { "RenderType"="Opaque" }
 		Pass {
@@ -22,17 +23,15 @@ Shader "FX/Water" {
 			#pragma fragment frag
 			#pragma multi_compile_fog
 			#include "UnityCG.cginc"
-			sampler2D _ReflectiveColor;
-			fixed4 _HorizonColor, _RefrColor;
-			float4 WaveSpeed; float _WaveScale;
-			sampler2D _BumpMap;
-			struct appdata { float4 vertex : POSITION; float3 normal : NORMAL; };
+			sampler2D _BumpMap, _Fresnel;
+			fixed4 _RefrColor;
+			float4 WaveSpeed; float _WaveScale, _ReflDistort, _RefrDistort;
+			struct appdata { float4 vertex : POSITION; };
 			struct v2f { float4 pos : SV_POSITION; float2 bump0 : TEXCOORD0; float2 bump1 : TEXCOORD1; float3 viewDir : TEXCOORD2; UNITY_FOG_COORDS(3) };
 			v2f vert(appdata v)
 			{
 				v2f o;
 				o.pos = UnityObjectToClipPos(v.vertex);
-				// WaterBasic.cs / Water.cs normally feed _WaveScale4 and _WaveOffset each frame; computed here instead.
 				float4 scale4 = float4(_WaveScale, _WaveScale, _WaveScale * 0.4, _WaveScale * 0.45);
 				float4 offset = frac(WaveSpeed * scale4 * _Time.y / 20.0);
 				float4 wpos = mul(unity_ObjectToWorld, v.vertex);
@@ -43,19 +42,19 @@ Shader "FX/Water" {
 				UNITY_TRANSFER_FOG(o, o.pos);
 				return o;
 			}
-			float Fresnel(v2f i)
+			fixed4 frag(v2f i) : SV_Target
 			{
 				half3 b1 = UnpackNormal(tex2D(_BumpMap, i.bump0)).rgb;
 				half3 b2 = UnpackNormal(tex2D(_BumpMap, i.bump1)).rgb;
-				return saturate(dot(i.viewDir, (b1 + b2) * 0.5));
-			}
-			fixed4 frag(v2f i) : SV_Target
-			{
-				half f = Fresnel(i);
-				half4 water = tex2D(_ReflectiveColor, float2(f, f));
-				fixed4 col;
-				col.rgb = lerp(water.rgb * _RefrColor.rgb, _HorizonColor.rgb, water.a);
-				col.a = _HorizonColor.a;
+				half3 bump = (b1 + b2) * 0.5;
+				half fres = dot(i.viewDir, bump);
+				half fresnel = tex2D(_Fresnel, float2(fres, fres)).a;
+				// Empty grey textures, nudged by the ripples so the surface still moves.
+				half refrShade = 0.5 + bump.x * _RefrDistort * 0.35;
+				half reflShade = 0.5 + bump.y * _ReflDistort * 0.35;
+				half3 refr = refrShade * _RefrColor.rgb;
+				half3 refl = reflShade.xxx;
+				fixed4 col = fixed4(lerp(refr, refl, fresnel), 1);
 				UNITY_APPLY_FOG(i.fogCoord, col);
 				return col;
 			}
