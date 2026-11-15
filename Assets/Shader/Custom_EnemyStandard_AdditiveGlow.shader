@@ -1,3 +1,4 @@
+// Rewritten for the decompile (AssetRipper only exported a placeholder): Standard lighting plus an additive glow map.
 Shader "Custom/EnemyStandard_AdditiveGlow" {
 	Properties {
 		_MainTex ("Base (RGB) + Alpha", 2D) = "white" {}
@@ -8,57 +9,29 @@ Shader "Custom/EnemyStandard_AdditiveGlow" {
 		_Glossiness ("Smoothness", Range(0, 1)) = 0.5
 		_Metallic ("Metallic", Range(0, 1)) = 0
 	}
-	//DummyShaderTextExporter
-	SubShader{
+	SubShader {
 		Tags { "RenderType"="Opaque" }
 		LOD 200
-
-		Pass
-		{
-			HLSLPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
-
-			float4x4 unity_ObjectToWorld;
-			float4x4 unity_MatrixVP;
-			float4 _MainTex_ST;
-
-			struct Vertex_Stage_Input
-			{
-				float4 pos : POSITION;
-				float2 uv : TEXCOORD0;
-			};
-
-			struct Vertex_Stage_Output
-			{
-				float2 uv : TEXCOORD0;
-				float4 pos : SV_POSITION;
-			};
-
-			Vertex_Stage_Output vert(Vertex_Stage_Input input)
-			{
-				Vertex_Stage_Output output;
-				output.uv = (input.uv.xy * _MainTex_ST.xy) + _MainTex_ST.zw;
-				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
-				return output;
-			}
-
-			Texture2D<float4> _MainTex;
-			SamplerState sampler_MainTex;
-			float4 _Color;
-
-			struct Fragment_Stage_Input
-			{
-				float2 uv : TEXCOORD0;
-			};
-
-			float4 frag(Fragment_Stage_Input input) : SV_TARGET
-			{
-				return _MainTex.Sample(sampler_MainTex, input.uv.xy) * _Color;
-			}
-
-			ENDHLSL
+		CGPROGRAM
+		#pragma surface surf Standard fullforwardshadows
+		#pragma target 3.0
+		sampler2D _MainTex;
+		sampler2D _GlowTex;
+		fixed4 _Color;
+		fixed4 _GlowColor;
+		half _GlowIntensity;
+		half _Glossiness;
+		half _Metallic;
+		struct Input { float2 uv_MainTex; float2 uv_GlowTex; };
+		void surf (Input IN, inout SurfaceOutputStandard o) {
+			fixed4 c = tex2D(_MainTex, IN.uv_MainTex) * _Color;
+			o.Albedo = c.rgb;
+			o.Alpha = c.a;
+			o.Metallic = _Metallic;
+			o.Smoothness = _Glossiness;
+			o.Emission = tex2D(_GlowTex, IN.uv_GlowTex).rgb * _GlowColor.rgb * _GlowIntensity;
 		}
+		ENDCG
 	}
 	Fallback "Standard"
 }

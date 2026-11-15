@@ -1,43 +1,30 @@
+// Rewritten for the decompile (AssetRipper only exported a placeholder): unlit vertex color, as in ProBuilder.
 Shader "ProBuilder/UnlitVertexColor" {
 	Properties {
 	}
-	//DummyShaderTextExporter
-	SubShader{
+	SubShader {
 		Tags { "RenderType" = "Opaque" }
-		LOD 200
-
-		Pass
-		{
-			HLSLPROGRAM
+		Pass {
+			CGPROGRAM
 			#pragma vertex vert
 			#pragma fragment frag
-
-			float4x4 unity_ObjectToWorld;
-			float4x4 unity_MatrixVP;
-
-			struct Vertex_Stage_Input
-			{
-				float4 pos : POSITION;
-			};
-
-			struct Vertex_Stage_Output
-			{
-				float4 pos : SV_POSITION;
-			};
-
-			Vertex_Stage_Output vert(Vertex_Stage_Input input)
-			{
-				Vertex_Stage_Output output;
-				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
-				return output;
+			#pragma multi_compile_fog
+			#include "UnityCG.cginc"
+			struct appdata { float4 vertex : POSITION; float4 color : COLOR; };
+			struct v2f { float4 pos : SV_POSITION; float4 color : COLOR; UNITY_FOG_COORDS(0) };
+			v2f vert (appdata v) {
+				v2f o;
+				o.pos = UnityObjectToClipPos(v.vertex);
+				o.color = v.color;
+				UNITY_TRANSFER_FOG(o, o.pos);
+				return o;
 			}
-
-			float4 frag(Vertex_Stage_Output input) : SV_TARGET
-			{
-				return float4(1.0, 1.0, 1.0, 1.0); // RGBA
+			fixed4 frag (v2f i) : SV_Target {
+				fixed4 c = i.color;
+				UNITY_APPLY_FOG(i.fogCoord, c);
+				return c;
 			}
-
-			ENDHLSL
+			ENDCG
 		}
 	}
 }
