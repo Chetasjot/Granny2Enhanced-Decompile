@@ -8,287 +8,102 @@ using UnityEngine;
 using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.UI;
 
-public class MainMenu : MonoBehaviour
+public partial class MainMenu : MonoBehaviour
 {
-	[CompilerGenerated]
-	private sealed class _003CTimerloading_003Ed__102 : IEnumerator<object>, IEnumerator, IDisposable
-	{
-		private int _003C_003E1__state;
-
-		private object _003C_003E2__current;
-
-		object IEnumerator<object>.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return null;
-			}
-		}
-
-		object IEnumerator.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return null;
-			}
-		}
-
-		[DebuggerHidden]
-		public _003CTimerloading_003Ed__102(int _003C_003E1__state)
-		{
-		}
-
-		[DebuggerHidden]
-		void IDisposable.Dispose()
-		{
-		}
-
-		private bool MoveNext()
-		{
-			return false;
-		}
-
-		bool IEnumerator.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			return this.MoveNext();
-		}
-
-		[DebuggerHidden]
-		void IEnumerator.Reset()
-		{
-		}
-	}
-
 	public Toggle ExtraLocks;
-
 	public Toggle Vsync;
-
 	public Toggle NM;
-
 	public Toggle Music;
-
 	public Toggle Dark;
-
 	public Toggle Granny;
-
 	public Toggle ImageEff;
-
 	public Toggle ExTraps;
-
 	public Toggle Smooth;
-
 	public Toggle Slendrina;
-
 	public Toggle Limping;
-
 	public Toggle FlashLight;
-
 	public Toggle Grandpa;
-
 	public Toggle GrandpaWP;
-
 	public Toggle GrannyWP;
-
 	public Toggle Seed;
-
 	public Toggle Extras;
-
 	public Toggle MotionBlur;
-
 	public Toggle DepthOfField;
-
 	public Toggle ChaseEffect;
-
 	public Toggle AmbientOcclusion;
-
 	public Toggle Bloom;
-
 	public Toggle Occlus;
-
 	public Toggle ColorGrading;
-
 	public Slider Quality;
-
 	public Slider VersionControl;
-
 	public Slider Difficulty;
-
 	public Slider Volume;
-
 	public Slider FOV;
-
 	public Slider PresetS;
-
 	public Slider Outlines;
-
 	public TMP_Text Outine_Text;
-
 	public TMP_Text Ver_Text;
-
 	public TMP_Text Diff_Text;
-
 	public TMP_Text Quality_Text;
-
 	public TMP_Text Preset_Text;
-
 	public TMP_Text FOV_Text;
-
 	public GameObject MusicG;
-
 	public AudioSource Sounds;
-
 	public AudioClip SwitchToggle;
-
 	public GameObject CamHallway;
-
 	public GameObject CamBasement;
-
 	public GameObject FirstP;
-
 	public GameObject SecondP;
-
 	public GameObject TipMenu;
-
 	public bool SettingsSet;
-
 	public PostProcessProfile Profile;
-
 	public PostProcessProfile Profile2;
-
 	public PostProcessProfile Profile3;
-
 	public AmbientOcclusion AO;
-
 	public MotionBlur MB;
-
 	public ChromaticAberration CA;
-
 	public ChromaticAberration DOF;
-
 	public ColorGrading CG;
-
 	public ColorGrading CG2;
-
 	public ColorGrading CG3;
-
 	public Vignette V;
-
 	public Bloom B;
-
 	public GameObject Box_Diff1;
-
 	public GameObject Box_Diff2;
-
 	public GameObject Box_Diff3;
-
 	public GameObject Box_Diff4;
-
 	public GameObject Box_Diff5;
-
 	public GameObject GrannyP;
-
 	public GameObject GrandpaP;
-
 	public GameObject Came;
-
 	public GameObject Shooty;
-
 	public GameObject Bat;
-
 	public GameObject Grenade;
-
 	public GameObject SlendrinaMenu;
-
 	public Material NormalSky;
-
 	public Material NMSky;
-
 	public GameObject NMFeatures;
-
 	public AudioSource BuySound;
-
 	public TMP_Text CoinAmount;
-
 	public GameObject TextNotEnough;
-
 	public GameObject Cam;
-
 	public string PlayerPrefsTest;
-
 	public Image BlackFade;
-
 	public GameInputManager GINPUT;
-
 	public Sprite[] OutlineExampleCount;
-
 	public Image OutlineImageUI;
-
 	public GameObject[] AllOptions;
-
 	public GameObject TextDidntUnlockAnything;
-
 	public bool AbleToTest;
-
 	public GameObject MenuMusic;
-
 	public GameObject MenuMusicNM;
-
 	public GameObject SliderPreset;
-
 	public GameObject SeedButton;
-
 	public GameObject FlashLightObject;
-
 	public ToggleOn_CertainColor TOCC;
-
 	public float normalCGSaturation;
-
 	public float normalCGContrast;
-
 	public float grittyCGSaturation;
-
 	public float grittyCGContrast;
-
 	public GameObject textNoticeVERControl;
-
-	private void Start()
-	{
-	}
-
-	private void Update()
-	{
-	}
-
-	private void SetVolume(float volume)
-	{
-	}
-
-	public void OnClickSound()
-	{
-	}
-
-	public void OnClickPlay()
-	{
-	}
-
-	public void PlayLoad()
-	{
-	}
-
-	[IteratorStateMachine(typeof(_003CTimerloading_003Ed__102))]
-	private IEnumerator Timerloading()
-	{
-		return null;
-	}
-
-	public void OnApplicationQuit()
-	{
-	}
-
-	public void LoadGame()
-	{
-	}
 }
