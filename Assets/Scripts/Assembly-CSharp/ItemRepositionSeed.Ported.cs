@@ -15,29 +15,30 @@ public partial class ItemRepositionSeed
 		public void Awake()
 		{
 			itemMap = new Dictionary<string, (Transform item, string spotName)>();
-			itemMap.Add("Pliers", (PDKey, "SpotReposition_PDKey"));
-			itemMap.Add("PDKey", (SafeKey, "SpotReposition_SafeKey"));
-			itemMap.Add("SafeKey", (WPKey, "SpotReposition_WPKey"));
-			itemMap.Add("WPKey", (Gas, "SpotReposition_Gas"));
-			itemMap.Add("Gas", (Wrench, "SpotReposition_Wrench"));
-			itemMap.Add("Wrench", (HandWheel, "SpotReposition_HandWheel"));
-			itemMap.Add("HandWheel", (Handle, "SpotReposition_Handle"));
-			itemMap.Add("Handle", (Taser, "SpotReposition_Taser"));
-			itemMap.Add("Taser", (DoorLock, "SpotReposition_DoorLock"));
-			itemMap.Add("DoorLock", (BoatKey, "SpotReposition_BoatKey"));
-			itemMap.Add("BoatKey", (SparkPlug, "SpotReposition_SparkPlug"));
-			itemMap.Add("SparkPlug", (BoatWheel, "SpotReposition_BoatWheel"));
-			itemMap.Add("BoatWheel", (GlassFuse, "SpotReposition_GlassFuse"));
-			itemMap.Add("Fuse", (HeliKey, "SpotReposition_HeliKey"));
-			itemMap.Add("HeliKey", (DuctTape, "SpotReposition_DuctTape"));
-			itemMap.Add("DuctTape", (Manual, "SpotReposition_Manual"));
-			itemMap.Add("HeliManual", (SecKey, "SpotReposition_SecKey"));
-			itemMap.Add("SecKey", (Crowbar, "SpotReposition_Crowbar"));
-			itemMap.Add("CrowBar", (EXLock, "SpotReposition_EXLock"));
-			itemMap.Add("EXLock", (Shovel, "SpotReposition_Shovel"));
-			itemMap.Add("Shovel", (Wheels, "SpotReposition_Wheels"));
-			itemMap.Add("Wheels", (Lever, "SpotReposition_Lever"));
-			itemMap.Add("Lever", (Glove, "SpotReposition_Glove"));
+			itemMap.Add("Pliers", (Pliers, "SpotReposition_Pliers"));
+			itemMap.Add("PDKey", (PDKey, "SpotReposition_PDKey"));
+			itemMap.Add("SafeKey", (SafeKey, "SpotReposition_SafeKey"));
+			itemMap.Add("WPKey", (WPKey, "SpotReposition_WPKey"));
+			itemMap.Add("Gas", (Gas, "SpotReposition_Gas"));
+			itemMap.Add("Wrench", (Wrench, "SpotReposition_Wrench"));
+			itemMap.Add("HandWheel", (HandWheel, "SpotReposition_HandWheel"));
+			itemMap.Add("Handle", (Handle, "SpotReposition_Handle"));
+			itemMap.Add("Taser", (Taser, "SpotReposition_Taser"));
+			itemMap.Add("DoorLock", (DoorLock, "SpotReposition_DoorLock"));
+			itemMap.Add("BoatKey", (BoatKey, "SpotReposition_BoatKey"));
+			itemMap.Add("SparkPlug", (SparkPlug, "SpotReposition_SparkPlug"));
+			itemMap.Add("BoatWheel", (BoatWheel, "SpotReposition_BoatWheel"));
+			itemMap.Add("Fuse", (GlassFuse, "SpotReposition_GlassFuse"));
+			itemMap.Add("HeliKey", (HeliKey, "SpotReposition_HeliKey"));
+			itemMap.Add("DuctTape", (DuctTape, "SpotReposition_DuctTape"));
+			itemMap.Add("HeliManual", (Manual, "SpotReposition_Manual"));
+			itemMap.Add("SecKey", (SecKey, "SpotReposition_SecKey"));
+			itemMap.Add("CrowBar", (Crowbar, "SpotReposition_Crowbar"));
+			itemMap.Add("EXLock", (EXLock, "SpotReposition_EXLock"));
+			itemMap.Add("Shovel", (Shovel, "SpotReposition_Shovel"));
+			itemMap.Add("Wheels", (Wheels, "SpotReposition_Wheels"));
+			itemMap.Add("Lever", (Lever, "SpotReposition_Lever"));
+			itemMap.Add("Glove", (Glove, "SpotReposition_Glove"));
 		}
 		public void OnTriggerEnter(Collider other)
 		{
