@@ -49,10 +49,10 @@ AudioMixerEffectController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name:
+  m_Name: 
   m_EffectID: aa9a001bc124f1543b69ca788014d413
   m_EffectName: Attenuation
-  m_MixLevel: 00000000000000000000000000000000
+  m_MixLevel: 867695f2a4f8c3d449e3e6fb6623a743
   m_Parameters: []
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
@@ -67,6 +67,6 @@ AudioMixerSnapshotController:
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: 415458baec2e477409c337180a94ae9a
   m_FloatValues:
-    afeaaecfb4d5f05438450e396eb5229d: 0
     c3eee1f055355684ca5cbe421c6e7b67: 1
+    afeaaecfb4d5f05438450e396eb5229d: 0
   m_TransitionOverrides: {}
