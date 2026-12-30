@@ -4,7 +4,7 @@ A Unity project of **Granny 2 Enhanced** by OMGI, rebuilt from the shipped game.
 
 The released game was compiled with IL2CPP, so its C# scripts weren't in the files. They were rebuilt by hand from Ghidra pseudocode of `GameAssembly.dll` and the Il2CppDumper metadata, using the assets AssetRipper exported. Enhanced shares a lot of code with OMGI's other remakes, so classes that match were carried over from the [Granny 3 Evolved decompile](https://github.com/Wave351/Granny3Evolved-Decompile) and the [Granny: Legacy decompile](https://github.com/Wave351/GrannyLegacy-Decompile), with Enhanced's changes put back in. The 62 classes that only exist in Enhanced (the baby, Nos, the spiders, the helicopter, the cart, the stun gun and more) were ported from scratch. The project compiles with 0 errors and builds as a playable Windows game.
 
-> This is an unofficial fan project for study and preservation. It isn't affiliated with OMGI or the Granny developers. All game content belongs to its owners.
+> This is project of OmGI, and we have perms to decompile it.
 
 ## Just want to play it?
 
